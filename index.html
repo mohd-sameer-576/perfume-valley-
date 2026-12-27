@@ -1,94 +1,915 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Website</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#350707">
+    <meta name="description" content="Perfume Valley - Authentic Arabic and Natural Perfumes. Premium fragrances for every mood.">
+
+    <title>Perfume Valley | Fragrance of Nature</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #eac16b;
+            --light-gold: #fff0b1;
+            --dark-gold: #b88632;
+            --maroon: #771818;
+            --dark-maroon: #350707;
+            --background: #200303;
+            --white: #fff8eb;
+            --muted: #d2b8a4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: var(--white);
+            background:
+                radial-gradient(
+                    ellipse at top,
+                    #771818 0%,
+                    #350707 45%,
+                    #180202 100%
+                );
+            background-attachment: fixed;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            position: relative;
+            max-width: 480px;
+            margin: 18px auto;
+            padding: 30px 22px 22px;
+            border: 1px solid var(--gold);
+            border-radius: 24px;
+            background: rgba(35, 0, 0, 0.35);
+            box-shadow:
+                0 0 40px rgba(0, 0, 0, 0.3),
+                inset 0 0 35px rgba(234, 193, 107, 0.04);
+        }
+
+        /* Decorative corners */
+
+        .corner {
+            position: absolute;
+            width: 38px;
+            height: 38px;
+            pointer-events: none;
+            border-color: var(--gold);
+            border-style: solid;
+            border-width: 0;
+        }
+
+        .top-left {
+            top: 8px;
+            left: 8px;
+            border-top-width: 2px;
+            border-left-width: 2px;
+            border-top-left-radius: 16px;
+        }
+
+        .top-right {
+            top: 8px;
+            right: 8px;
+            border-top-width: 2px;
+            border-right-width: 2px;
+            border-top-right-radius: 16px;
+        }
+
+        .bottom-left {
+            bottom: 8px;
+            left: 8px;
+            border-bottom-width: 2px;
+            border-left-width: 2px;
+            border-bottom-left-radius: 16px;
+        }
+
+        .bottom-right {
+            bottom: 8px;
+            right: 8px;
+            border-bottom-width: 2px;
+            border-right-width: 2px;
+            border-bottom-right-radius: 16px;
+        }
+
+        /* Header and logo */
+
+        .hero {
+            text-align: center;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .logo {
+            width: 175px;
+            height: 175px;
+            object-fit: contain;
+            margin-bottom: 18px;
+            filter: drop-shadow(
+                0 0 22px rgba(234, 193, 107, 0.18)
+            );
+        }
+
+        .brand-name {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(25px, 7vw, 36px);
+            font-weight: 800;
+            letter-spacing: 2px;
+            line-height: 1.3;
+            background: linear-gradient(
+                135deg,
+                #b88632,
+                #fff0b1,
+                #eac16b,
+                #b88632
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tagline {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--gold);
+            margin: 22px 0;
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--gold),
+                transparent
+            );
+        }
+
+        .description {
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--white);
+            line-height: 1.8;
+        }
+
+        .premium-text {
+            margin: 16px 0 25px;
+            padding: 11px 8px;
+            border: 1px solid var(--dark-gold);
+            border-radius: 8px;
+            background: rgba(234, 193, 107, 0.06);
+            color: var(--light-gold);
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Product categories */
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            margin-bottom: 30px;
+        }
+
+        .category {
+            text-align: center;
+        }
+
+        .category-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 49px;
+            height: 49px;
+            margin: 0 auto 9px;
+            border: 1px solid rgba(234, 193, 107, 0.4);
+            border-radius: 15px;
+            background: rgba(234, 193, 107, 0.06);
+            color: var(--gold);
+            font-size: 21px;
+            transition: 0.3s ease;
+        }
+
+        .category:hover .category-icon {
+            background: rgba(234, 193, 107, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .category p {
+            font-size: 9px;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        /* Social and business links */
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .link-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            min-height: 76px;
+            border: 1px solid rgba(234, 193, 107, 0.4);
+            border-radius: 13px;
+            background: linear-gradient(
+                110deg,
+                rgba(234, 193, 107, 0.09),
+                rgba(255, 255, 255, 0.02)
+            );
+            overflow: hidden;
+            transition: 0.3s ease;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .link-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .link-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .link-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .link-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .link-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+            background: rgba(234, 193, 107, 0.12);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .link-card:active {
+            transform: scale(0.98);
+        }
+
+        .link-icon {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(234, 193, 107, 0.08);
+            border: 1px solid rgba(234, 193, 107, 0.25);
+            font-size: 24px;
+            color: var(--gold);
+        }
+
+        .link-content {
+            flex: 1;
+        }
+
+        .link-content h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--light-gold);
+            margin-bottom: 4px;
+        }
+
+        .link-content p {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .arrow {
+            font-size: 13px;
+            color: var(--gold);
+            transition: transform 0.3s;
+        }
+
+        .link-card:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        .instagram {
+            color: #f36b9d;
+        }
+
+        .whatsapp {
+            color: #25d366;
+        }
+
+        .location {
+            color: #ff6868;
+        }
+
+        .review {
+            color: #ffd35a;
+        }
+
+        /* Review stars */
+
+        .stars {
+            display: flex;
+            gap: 3px;
+            margin-top: 5px;
+            color: var(--gold);
+            font-size: 9px;
+        }
+
+        /* Share button */
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 23px;
+            padding: 14px;
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            background: linear-gradient(
+                135deg,
+                #b88632,
+                #f7df9a,
+                #d4a64e
+            );
+            color: #350707;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .share-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--light-gold);
+            outline-offset: 4px;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .footer-text {
+            margin-top: 8px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .copyright {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 20px;
+        }
+
+        /* Toast notification */
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translate(-50%, 100px);
+            padding: 12px 20px;
+            width: max-content;
+            max-width: 90%;
+            text-align: center;
+            background: #350707;
+            border: 1px solid var(--gold);
+            color: var(--light-gold);
+            border-radius: 10px;
+            font-size: 12px;
+            opacity: 0;
+            transition: 0.3s ease;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* Animations */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile responsive */
+
+        @media (max-width: 520px) {
+            .container {
+                margin: 10px;
+                padding: 25px 17px;
+                border-radius: 20px;
+            }
+
+            .logo {
+                width: 155px;
+                height: 155px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .category-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 17px;
+            }
+
+            .category p {
+                font-size: 8px;
+            }
+
+            .link-card {
+                padding: 12px;
+                gap: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <!-- Header and Navigation -->
-    <header>
-        <nav>
-            <h1>TechSpace</h1>
+    <main class="container">
 
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+        <!-- Decorative border corners -->
 
-    <main>
+        <div class="corner top-left"></div>
+        <div class="corner top-right"></div>
+        <div class="corner bottom-left"></div>
+        <div class="corner bottom-right"></div>
 
-        <!-- Hero Section -->
-        <section id="home">
-            <h1>Build Something Amazing</h1>
-            <p>We create simple and innovative digital solutions 
-                for modern businesses.</p>
-            <a href="#services">Explore Services</a>
-        </section>
+        <!-- Business header -->
 
-        <!-- About Section -->
-        <section id="about">
-            <h2>About Us</h2>
-            <p>TechSpace is a creative technology company focused 
-                on building modern websites and digital experiences.</p>
-        </section>
+        <header class="hero">
 
-        <!-- Services Section -->
-        <section id="services">
-            <h2>Our Services</h2>
+            <img
+                src="logo.png"
+                alt="Perfume Valley Logo"
+                class="logo"
+                width="175"
+                height="175"
+            >
 
-            <div class="services-container">
+            <h1 class="brand-name">
+                PERFUME VALLEY
+            </h1>
 
-                <article class="card">
-                    <h3>Web Development</h3>
-                    <p>Modern and responsive websites for your business.</p>
-                </article>
+            <p class="tagline">
+                Fragrance of Nature
+            </p>
 
-                <article class="card">
-                    <h3>UI/UX Design</h3>
-                    <p>Clean and user-friendly digital experiences.</p>
-                </article>
+            <div class="ornament">
+                <i class="fa-solid fa-diamond"></i>
+            </div>
 
-                <article class="card">
-                    <h3>Business Solutions</h3>
-                    <p>Smart tools to simplify your daily operations.</p>
-                </article>
+            <p class="description">
+                Authentic Arabic &amp; Natural Perfumes
+            </p>
+
+            <div class="premium-text">
+                Premium Fragrances for Every Mood
+            </div>
+
+        </header>
+
+        <!-- Product categories -->
+
+        <section>
+
+            <h2 class="section-title">
+                Our Collections
+            </h2>
+
+            <div class="categories">
+
+                <div class="category">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-spray-can-sparkles"></i>
+                    </div>
+                    <p>Attar<br>Collections</p>
+                </div>
+
+                <div class="category">
+                    <div class="category-icon">
+                        <i class="fa-regular fa-gem"></i>
+                    </div>
+                    <p>Luxury<br>Perfumes</p>
+                </div>
+
+                <div class="category">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <p>Natural<br>Fragrances</p>
+                </div>
+
+                <div class="category">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </div>
+                    <p>Arabic<br>Scents</p>
+                </div>
+
+                <div class="category">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <p>Gift<br>Sets</p>
+                </div>
 
             </div>
+
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact">
-            <h2>Contact Us</h2>
-            <p>Have a project in mind? Get in touch with us.</p>
+        <div class="ornament">
+            <i class="fa-solid fa-diamond"></i>
+        </div>
 
-            <form>
-                <input type="text" name="name" 
-                    placeholder="Your Name" required>
+        <!-- Business links -->
 
-                <input type="email" name="email" 
-                    placeholder="Your Email" required>
+        <section>
 
-                <textarea name="message" 
-                    placeholder="Your Message" required></textarea>
+            <h2 class="section-title">
+                Connect With Us
+            </h2>
 
-                <button type="submit">Send Message</button>
-            </form>
+            <div class="links">
+
+                <!-- Instagram -->
+
+                <a href="#"
+                   data-link="instagram"
+                   class="link-card"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="link-icon instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+
+                    <div class="link-content">
+                        <h3>Instagram</h3>
+                        <p>Discover our latest collections</p>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+
+                </a>
+
+                <!-- WhatsApp -->
+
+                <a href="#"
+                   data-link="whatsapp"
+                   class="link-card"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="link-icon whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+
+                    <div class="link-content">
+                        <h3>WhatsApp</h3>
+                        <p>Chat with us for enquiries</p>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+
+                </a>
+
+                <!-- Website -->
+
+                <a href="#"
+                   data-link="website"
+                   class="link-card"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="link-icon">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+
+                    <div class="link-content">
+                        <h3>Official Website</h3>
+                        <p>Explore the world of Perfume Valley</p>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+
+                </a>
+
+                <!-- Google Maps -->
+
+                <a href="#"
+                   data-link="location"
+                   class="link-card"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="link-icon location">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div class="link-content">
+                        <h3>Visit Our Store</h3>
+                        <p>Get directions on Google Maps</p>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+
+                </a>
+
+                <!-- Google Reviews -->
+
+                <a href="#"
+                   data-link="reviews"
+                   class="link-card"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <div class="link-icon review">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+
+                    <div class="link-content">
+
+                        <h3>Google Reviews</h3>
+
+                        <p>Share your experience with us</p>
+
+                        <div class="stars" aria-hidden="true">
+                            <i class="fa-regular fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                        </div>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+
+                </a>
+
+            </div>
+
         </section>
+
+        <!-- Share profile -->
+
+        <button class="share-btn" id="shareButton">
+            <i class="fa-solid fa-share-nodes"></i>
+            Share Our Profile
+        </button>
+
+        <!-- Footer -->
+
+        <footer>
+
+            <div class="ornament">
+                <i class="fa-solid fa-diamond"></i>
+            </div>
+
+            <p class="footer-brand">
+                Perfume Valley
+            </p>
+
+            <p class="footer-text">
+                Discover the Fragrance of Nature
+            </p>
+
+            <p class="copyright">
+                &copy; <span id="year"></span> Perfume Valley.
+                All Rights Reserved.
+            </p>
+
+        </footer>
 
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 TechSpace. All rights reserved.</p>
-    </footer>
+    <div class="toast" id="toast" role="status"></div>
 
-    <script src="script.js"></script>
+    <script>
+
+        // ======================================
+        // BUSINESS LINKS - EDIT ONLY THIS SECTION
+        // ======================================
+
+        const businessLinks = {
+
+            instagram: "https://www.instagram.com/perfumevalleyindia",
+
+            whatsapp: "917893090590",
+
+            website: "https://perfumevalleyworld.com/",
+
+            location: "https://maps.app.goo.gl/4emCPNqWmq5Yu6mM8?g_st=aw",
+
+            reviews: "https://search.google.com/local/writereview?placeid=ChIJL79MCtaXyzsRa5QqP--4yqM"
+
+        };
+
+        // ======================================
+        // CONFIGURE BUSINESS LINKS
+        // ======================================
+
+        document.querySelectorAll("[data-link]").forEach(link => {
+
+            const key = link.dataset.link;
+            const url = businessLinks[key];
+
+            if (url && url.startsWith("https://")) {
+
+                link.href = url;
+
+            } else {
+
+                link.removeAttribute("target");
+
+                link.addEventListener("click", event => {
+
+                    event.preventDefault();
+
+                    showToast("This link will be available soon.");
+
+                });
+
+            }
+
+        });
+
+        // ======================================
+        // TOAST NOTIFICATION
+        // ======================================
+
+        let toastTimeout;
+
+        function showToast(message) {
+
+            const toast = document.getElementById("toast");
+
+            clearTimeout(toastTimeout);
+
+            toast.textContent = message;
+
+            toast.classList.add("show");
+
+            toastTimeout = setTimeout(() => {
+
+                toast.classList.remove("show");
+
+            }, 3000);
+
+        }
+
+        // ======================================
+        // SHARE PROFILE
+        // ======================================
+
+        document.getElementById("shareButton")
+            .addEventListener("click", async () => {
+
+                if (location.protocol === "file:") {
+                    showToast("Publish the website before sharing.");
+                    return;
+                }
+
+                const shareData = {
+
+                    title: "Perfume Valley",
+
+                    text: "Discover authentic Arabic and natural perfumes at Perfume Valley.",
+
+                    url: window.location.href
+
+                };
+
+                try {
+
+                    if (navigator.share) {
+
+                        await navigator.share(shareData);
+
+                    } else if (navigator.clipboard) {
+
+                        await navigator.clipboard.writeText(
+                            window.location.href
+                        );
+
+                        showToast("Profile link copied!");
+
+                    } else {
+
+                        showToast("Copy the URL from your address bar.");
+
+                    }
+
+                } catch (error) {
+
+                    if (error.name !== "AbortError") {
+
+                        showToast("Unable to share. Please copy the URL.");
+
+                    }
+
+                }
+
+            });
+
+        // Automatically update copyright year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
 </body>
 </html>
